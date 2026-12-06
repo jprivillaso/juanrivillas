@@ -1,6 +1,7 @@
 "use client";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
+import { Github, Linkedin, Twitter } from "../components/BrandIcons";
 import { Card } from "../components/Card";
 import { Navigation } from "../components/Nav";
 

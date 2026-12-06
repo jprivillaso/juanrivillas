@@ -69,6 +69,9 @@ export const Page = defineDocumentType(() => ({
 export default makeSource({
   contentDirPath: "./content",
   documentTypes: [Page, Project],
+  // Contentlayer checks for `compilerOptions.baseUrl`, which TypeScript 7 removed.
+  // Imports use the `@/.contentlayer/generated` path, so the warning doesn't apply.
+  disableImportAliasWarning: true,
   mdx: {
     remarkPlugins: [remarkGfm],
     rehypePlugins: [

@@ -1,7 +1,8 @@
 "use client";
-import { ArrowLeft, Github } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
+import { Github } from "../../components/BrandIcons";
 import { ViewCounter } from "./view";
 
 type Props = {
