@@ -1,6 +1,6 @@
-import DisqusWrapper from "@/app/components/DisqussWrapper";
 import { Mdx } from "@/app/components/Mdx";
 import { Newsletter } from "@/app/components/Newsletter";
+import { NextUp, pickNextUp } from "@/app/components/NextUp";
 import { allArticles } from "@/.contentlayer/generated";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -32,7 +32,7 @@ export async function generateStaticParams(): Promise<RouteParams[]> {
 }
 
 // Without this every post shares the site-wide title, description and image,
-// so link previews (Disqus, social networks, chat apps) all look the same.
+// so link previews (social networks, chat apps) all look the same.
 // The preview image comes from `opengraph-image.tsx` in this folder.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -79,9 +79,7 @@ export default async function PostPage({ params }: Props) {
         <Mdx code={project.body.code} />
       </article>
 
-      <div style={{ backgroundColor: 'rgb(250, 250, 250)' }}>
-        <DisqusWrapper title={project.title} slug={project.slug} />
-      </div>
+      <NextUp articles={pickNextUp(project, allArticles)} />
     </div>
   );
 }
