@@ -11,6 +11,13 @@ export const metadata: Metadata = {
     template: "%s | juanrivillas.com",
   },
   description: "Juan Rivillas personal website",
+  alternates: {
+    types: {
+      "application/rss+xml": [
+        { url: "https://www.juanrivillas.com/rss.xml", title: "Juan Rivillas' blog" },
+      ],
+    },
+  },
   openGraph: {
     title: "juanrivillas",
     description:
