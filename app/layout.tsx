@@ -51,9 +51,7 @@ export const metadata: Metadata = {
     title: "jprivillaso",
     card: "summary_large_image",
   },
-  icons: {
-    shortcut: "/favicon.png",
-  },
+  // Icons come from app/favicon.ico, app/icon.png and app/apple-icon.png.
 };
 const inter = Inter({
   subsets: ["latin"],
