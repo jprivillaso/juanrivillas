@@ -2,6 +2,7 @@ import DisqusWrapper from "@/app/components/DisqussWrapper";
 import { Mdx } from "@/app/components/Mdx";
 import { Newsletter } from "@/app/components/Newsletter";
 import { allArticles } from "@/.contentlayer/generated";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Header } from "./header";
 
@@ -28,6 +29,38 @@ export async function generateStaticParams(): Promise<RouteParams[]> {
     .map((p) => ({
       slug: p.slug,
     }));
+}
+
+// Without this every post shares the site-wide title, description and image,
+// so link previews (Disqus, social networks, chat apps) all look the same.
+// The preview image comes from `opengraph-image.tsx` in this folder.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const article = allArticles.find((p) => p.slug === slug);
+
+  if (!article) {
+    return {};
+  }
+
+  return {
+    title: article.title,
+    description: article.description,
+    openGraph: {
+      title: article.title,
+      description: article.description,
+      url: `https://www.juanrivillas.com/blog/${article.slug}`,
+      siteName: "juanrivillas.com",
+      locale: article.language === "en" ? "en-US" : "pt-BR",
+      type: "article",
+      publishedTime: new Date(article.date).toISOString(),
+      authors: ["Juan Rivillas"],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+    },
+  };
 }
 
 export default async function PostPage({ params }: Props) {

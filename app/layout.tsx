@@ -6,6 +6,8 @@ import Script from "next/script";
 import "../global.css";
 
 export const metadata: Metadata = {
+  // Needed so generated image URLs (e.g. per-post Open Graph images) are absolute.
+  metadataBase: new URL("https://www.juanrivillas.com"),
   title: {
     default: "juanrivillas.com",
     template: "%s | juanrivillas.com",
