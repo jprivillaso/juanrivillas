@@ -1,3 +1,4 @@
+import { Feedback } from "@/app/components/Feedback";
 import { Mdx } from "@/app/components/Mdx";
 import { Newsletter } from "@/app/components/Newsletter";
 import { NextUp, pickNextUp } from "@/app/components/NextUp";
@@ -78,6 +79,8 @@ export default async function PostPage({ params }: Props) {
       <article className="px-4 py-12 mx-auto prose prose-zinc prose-quoteless">
         <Mdx code={project.body.code} />
       </article>
+
+      <Feedback slug={project.slug} />
 
       <NextUp articles={pickNextUp(project, allArticles)} />
     </div>
