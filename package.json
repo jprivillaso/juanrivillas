@@ -18,7 +18,7 @@
   "dependencies": {
     "@netlify/blobs": "^11.1.12",
     "@netlify/plugin-nextjs": "^5.16.10",
-    "@next/mdx": "^16.5.0",
+    "@next/mdx": "^16.5.1",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
@@ -35,7 +35,7 @@
     "framer-motion": "^15.0.1",
     "lucide-react": "^1.88.0",
     "markdown-wasm": "^1.2.0",
-    "next": "^16.5.0",
+    "next": "^16.5.1",
     "next-contentlayer": "^0.3.4",
     "postcss": "^8.5.34",
     "postcss-nesting": "^14.0.3",
@@ -61,6 +61,6 @@
     "patch-package": "^8.0.1"
   },
   "engines": {
-    "node": ">=18.20.0"
+    "node": ">=20.9.0"
   }
 }
