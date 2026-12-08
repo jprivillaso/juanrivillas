@@ -23,8 +23,12 @@ export const Navigation: React.FC = () => {
         }`}
       >
         <div className="container flex flex-row-reverse items-center justify-between p-6 mx-auto">
-          <div className="flex justify-between gap-8">
-            <Link href="/" className="duration-200 text-zinc-400 hover:text-zinc-100">
+          <div className="flex justify-between gap-3 text-sm sm:gap-8 sm:text-base">
+            {/* Six links don't fit on a phone, and the back arrow already goes home. */}
+            <Link
+              href="/"
+              className="hidden duration-200 sm:inline text-zinc-400 hover:text-zinc-100"
+            >
               Home
             </Link>
             <Link href="/now" className="duration-200 text-zinc-400 hover:text-zinc-100">
@@ -32,6 +36,9 @@ export const Navigation: React.FC = () => {
             </Link>
             <Link href="/blog" className="duration-200 text-zinc-400 hover:text-zinc-100">
               Blog
+            </Link>
+            <Link href="/books" className="duration-200 text-zinc-400 hover:text-zinc-100">
+              Books
             </Link>
             <Link href="/projects" className="duration-200 text-zinc-400 hover:text-zinc-100">
               Projects
