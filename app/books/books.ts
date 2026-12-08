@@ -51,6 +51,11 @@ export const books: Book[] = [
     finished: 2026,
   },
   {
+    title: "Designing Elixir Systems with OTP",
+    author: "James Edward Gray II and Bruce A. Tate",
+    finished: 2026,
+  },
+  {
     title: "Outliers",
     author: "Malcolm Gladwell",
     finished: 2025,
@@ -78,6 +83,11 @@ export const books: Book[] = [
   {
     title: "Predictably Irrational",
     author: "Dan Ariely",
+    finished: 2025,
+  },
+  {
+    title: "Craft GraphQL APIs in Elixir with Absinthe",
+    author: "Bruce Williams and Ben Wilson",
     finished: 2025,
   },
   {
