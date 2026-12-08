@@ -27,6 +27,7 @@ function BookList({ books }: { books: Book[] }) {
 
 export default function BooksPage() {
   const reading = books.filter((book) => book.reading);
+  const previous = books.filter((book) => book.previous);
 
   return (
     <div className="relative pb-16">
@@ -54,6 +55,13 @@ export default function BooksPage() {
               <BookList books={books.filter((book) => book.finished === year)} />
             </section>
           ))}
+
+          {previous.length > 0 && (
+            <section>
+              <h3 className="text-2xl font-bold tracking-tight text-zinc-100">Previous years</h3>
+              <BookList books={previous} />
+            </section>
+          )}
         </div>
       </div>
     </div>

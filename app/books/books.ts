@@ -4,6 +4,8 @@ export type Book = {
   // Year finished. Leave it out while the book is still in progress.
   finished?: number;
   reading?: boolean;
+  // Read before the years listed above.
+  previous?: boolean;
 };
 
 // Listed in the order they should appear within a year.
@@ -77,5 +79,20 @@ export const books: Book[] = [
     title: "Predictably Irrational",
     author: "Dan Ariely",
     finished: 2025,
+  },
+  {
+    title: "Team Geek",
+    author: "Brian W. Fitzpatrick and Ben Collins-Sussman",
+    previous: true,
+  },
+  {
+    title: "Software Engineering at Google",
+    author: "Titus Winters, Tom Manshreck, and Hyrum Wright",
+    previous: true,
+  },
+  {
+    title: "The Manager's Path",
+    author: "Camille Fournier",
+    previous: true,
   },
 ];
