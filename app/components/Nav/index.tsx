@@ -37,6 +37,9 @@ export const Navigation: React.FC = () => {
             <Link href="/blog" className="duration-200 text-zinc-400 hover:text-zinc-100">
               Blog
             </Link>
+            <Link href="/talks" className="duration-200 text-zinc-400 hover:text-zinc-100">
+              Talks
+            </Link>
             <Link href="/books" className="duration-200 text-zinc-400 hover:text-zinc-100">
               Books
             </Link>
